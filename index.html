@@ -4,131 +4,396 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Heliance Utilities</title>
-<meta name="description" content="Nettoyer, optimiser, diagnostiquer et mettre à jour son PC Windows, gratuitement.">
+<meta name="description" content="Un PC lent, un disque plein, un jeu qui plante ? Heliance Utilities cherche la cause sur Windows 10 et 11, puis dit quoi faire en français clair.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000514">
 <link rel="icon" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://devkinou.github.io/Heliance-Utilities-Releases/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Heliance Utilities">
+<meta property="og:description" content="Un PC lent, un disque plein, un jeu qui plante ? L'appli cherche la cause, puis dit quoi faire.">
+<meta property="og:url" content="https://devkinou.github.io/Heliance-Utilities-Releases/">
+<meta property="og:image" content="https://devkinou.github.io/Heliance-Utilities-Releases/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="SpaceGrotesk-Bold.ttf" as="font" type="font/ttf" crossorigin>
 <style>
-  :root { --fond:#090b17; --carte:#0d1024; --bord:#f5f7ff24; --texte:#f5f7ff; --discret:#9aa1bf; --accent:#54d8ff; --violet:#8b5cf6; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--fond); color:var(--texte); font:16px/1.6 Inter, "Segoe UI", system-ui, sans-serif; }
-  a { color:var(--accent); }
-  .page { max-width:1040px; margin:0 auto; padding:0 16px; }
-  header { padding:28px 0; display:flex; align-items:center; gap:14px; }
-  header img { width:44px; height:44px; }
-  header b { font:700 18px "Space Grotesk", sans-serif; letter-spacing:.5px; }
-  header nav { margin-left:auto; display:flex; gap:18px; font-size:14px; }
-  header nav a { color:var(--discret); text-decoration:none; }
-  header nav a:hover { color:var(--texte); }
-  .hero { padding:56px 0 40px; text-align:center; }
-  .hero h1 { font:700 clamp(36px, 6vw, 60px)/1.05 "Space Grotesk", sans-serif; margin:0 0 16px;
-             background:linear-gradient(90deg, var(--violet), var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .hero p { color:var(--discret); font-size:18px; max-width:640px; margin:0 auto 32px; }
-  .boutons { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
-  .bouton { display:inline-flex; flex-direction:column; align-items:center; padding:14px 26px; border-radius:8px; text-decoration:none;
-            font:600 15px "Space Grotesk", sans-serif; letter-spacing:.6px; border:1px solid var(--bord); color:var(--texte); background:var(--carte); }
-  .bouton small { font:400 12px Inter, sans-serif; color:var(--discret); letter-spacing:0; margin-top:2px; }
-  .bouton.principal { background:var(--accent); color:var(--fond); border-color:var(--accent); }
-  .bouton.principal small { color:#0d1024b3; }
-  .bouton:hover { filter:brightness(1.08); }
-  .version { margin-top:16px; color:var(--discret); font-size:14px; }
-  h2 { font:700 26px "Space Grotesk", sans-serif; margin:56px 0 20px; }
-  .grille { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:12px; }
-  .carte { background:var(--carte); border:1px solid var(--bord); border-radius:10px; padding:18px; }
-  .carte b { display:block; font:600 16px "Space Grotesk", sans-serif; margin-bottom:6px; }
-  .carte span { color:var(--discret); font-size:14px; }
-  .note { background:var(--carte); border:1px solid var(--bord); border-left:3px solid var(--accent); border-radius:8px; padding:14px 18px; color:var(--discret); font-size:14px; margin-top:12px; }
-  footer { margin:64px 0 32px; color:var(--discret); font-size:13px; text-align:center; }
-  @media (max-width:560px) { header nav { display:none; } .hero { padding-top:24px; } }
+  /* Couleurs et police de l'appli (App.xaml). Police servie d'ici : aucun appel à un autre site pour l'afficher. */
+  @font-face { font-family:"Space Grotesk"; font-weight:700; src:url(SpaceGrotesk-Bold.ttf); font-display:swap; }
+  @font-face { font-family:"Space Grotesk"; font-weight:500; src:url(SpaceGrotesk-Medium.ttf); font-display:swap; }
+  :root { color-scheme:dark; --fond:#000514; --texte:#e8ebfa; --doux:#a5abcb; --cyan:#54d8ff; --sur-cyan:#04121c; --bord:#f5f7ff2e; --clair:#f5f7ff; --encre:#04081a; --encre-douce:#454b68;
+          --bord-page:max(5vw,20px); }
+  * { box-sizing:border-box; min-width:0; }
+  html { scroll-behavior:smooth; scroll-padding-top:24px; }
+  body { margin:0; background:var(--fond); color:var(--texte); font:17px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif; overflow-x:clip; }
+  img { display:block; max-width:100%; height:auto; }
+  a { color:inherit; }
+  h1, h2, h3 { font-family:"Space Grotesk","Segoe UI",sans-serif; font-weight:700; line-height:1.08; margin:0; text-wrap:balance; }
+  h2 { font-size:clamp(30px,3.6vw,46px); }
+  h3 { font-size:22px; line-height:1.25; }
+  p { margin:0; }
+  :focus-visible { outline:3px solid var(--cyan); outline-offset:3px; }
+  .bande { padding:clamp(56px,7vw,104px) var(--bord-page); }
+  .large { max-width:1240px; margin-inline:auto; }
+
+  header { position:absolute; inset:0 0 auto; z-index:2; padding:18px var(--bord-page); }
+  header .large { display:flex; align-items:center; gap:12px; }
+  header img { width:38px; height:38px; }
+  header b { font:700 18px "Space Grotesk","Segoe UI",sans-serif; }
+  nav { margin-left:auto; display:flex; align-items:center; gap:4px; font-size:15px; }
+  nav a { padding:10px 12px; text-decoration:none; color:var(--doux); }
+  nav a:hover { color:var(--texte); }
+  .langue { min-height:44px; padding:0 14px; border:1px solid var(--bord); border-radius:22px; background:none; color:var(--texte); font:inherit; cursor:pointer; }
+  .langue:hover { border-color:var(--cyan); }
+
+  /* Les halos bleus du fond de l'appli. */
+  .accueil { position:relative; overflow:hidden; padding:clamp(112px,11vw,150px) 0 clamp(56px,6vw,90px) max(var(--bord-page),calc((100% - 1240px)/2));
+    background:radial-gradient(60% 80% at 78% 45%,#1e78e659,transparent 70%),radial-gradient(50% 70% at 12% 0,#1450c86b,transparent 70%),var(--fond); }
+  .accueil .cote { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(32px,4vw,64px); align-items:center; }
+  .accueil h1 { font-size:clamp(38px,4.4vw,60px); }
+  .accueil .texte p { margin-top:22px; color:var(--doux); font-size:19px; max-width:34em; }
+  .appli { width:max(100%,820px); max-width:none; border-radius:14px 0 0 14px; box-shadow:0 0 0 1px var(--bord),0 40px 90px #000a; }
+  .boutons { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+  .bouton { display:inline-flex; align-items:center; min-height:52px; padding:0 26px; border-radius:26px; border:1px solid var(--bord); font-weight:600; text-decoration:none; }
+  .bouton:hover { border-color:var(--cyan); }
+  .principal { background:var(--cyan); border-color:var(--cyan); color:var(--sur-cyan); }
+  .principal:hover { background:#7ee2ff; }
+  .accueil .texte .version { margin-top:18px; font-size:15px; }
+
+  .souci { background:#030a20; }
+  .souci .intro, .clair .intro { margin-top:14px; max-width:42em; color:var(--doux); }
+  [role=tablist] { display:flex; flex-wrap:wrap; gap:10px; margin:32px 0 36px; }
+  [role=tab] { min-height:46px; padding:0 20px; border-radius:23px; border:1px solid var(--bord); background:none; color:var(--texte); font:inherit; font-weight:600; cursor:pointer; }
+  [role=tab]:hover { border-color:var(--cyan); }
+  [role=tab][aria-selected=true] { background:var(--clair); border-color:var(--clair); color:var(--encre); }
+  .reponse { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:clamp(24px,4vw,56px); align-items:start; }
+  .reponse + .reponse { margin-top:72px; }
+  .onglets .reponse + .reponse { margin-top:0; }
+  .reponse[hidden] { display:none; }
+  .reponse h3 { font-size:clamp(24px,2.2vw,30px); }
+  .reponse p { margin-top:16px; color:var(--doux); }
+  .reponse p.offre { color:var(--texte); font-weight:600; font-size:15px; }
+  .reponse img { width:100%; border-radius:12px; box-shadow:0 0 0 1px var(--bord); }
+  .exemple { margin-top:28px; font-size:14px; color:var(--doux); }
+
+  .clair { background:var(--clair); color:var(--encre); }
+  .clair .intro { color:var(--encre-douce); }
+  .regles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(24px,4vw,56px); margin-top:44px; }
+  .regles p { margin-top:10px; color:var(--encre-douce); }
+  .suite { margin-top:clamp(56px,7vw,104px); }
+  .offres { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:44px; border-radius:18px; overflow:hidden; }
+  .offres > div { padding:clamp(24px,3.4vw,44px); }
+  .gratuit { background:#dfe6fb; }
+  .premium { background:#0b1c52; color:var(--clair); }
+  .offres h3 { font-size:30px; }
+  .offres .quoi { margin-top:8px; font-weight:600; }
+  .offres ul { list-style:none; margin:24px 0 0; padding:0; }
+  .offres li { padding:11px 0; border-top:1px solid #04081a24; }
+  .premium li { border-color:#f5f7ff2e; }
+  .clair .note { margin-top:20px; font-size:15px; color:var(--encre-douce); max-width:52em; }
+  .clair :focus-visible { outline-color:#0b5fd6; }
+
+  .installer .large { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(32px,5vw,80px); }
+  .etapes { margin:0; padding:0; list-style:none; }
+  .etapes li { padding:22px 0; border-top:1px solid var(--bord); }
+  .etapes li:first-child { padding-top:0; border:0; }
+  .etapes p { margin-top:8px; color:var(--doux); }
+
+  footer { padding:32px var(--bord-page) 44px; border-top:1px solid var(--bord); color:var(--doux); font-size:15px; }
+  footer .large { display:flex; flex-wrap:wrap; gap:6px 24px; align-items:center; }
+  footer span { margin-right:auto; }
+  footer a { padding:10px 0; }
+
+  @media (max-width:960px) {
+    .accueil { padding-right:0; }
+    .accueil .cote, .reponse, .installer .large { grid-template-columns:minmax(0,1fr); }
+    .accueil .texte { padding-right:var(--bord-page); }
+    .appli { width:max(100%,640px); }
+    .regles { grid-template-columns:minmax(0,1fr); }
+  }
+  @media (max-width:680px) {
+    nav a { display:none; }
+    .offres { grid-template-columns:minmax(0,1fr); }
+    .boutons .bouton { width:100%; justify-content:center; }
+    [role=tab] { padding:0 16px; }
+    body { font-size:16px; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 </style>
 </head>
 <body>
-<div class="page">
-  <header>
-    <img src="logo.png" alt="">
-    <b>HELIANCE UTILITIES</b>
+<header>
+  <div class="large">
+    <img src="logo.png" alt="" width="38" height="38">
+    <b>Heliance Utilities</b>
     <nav>
-      <a href="#fonctions" data-t="navFeatures">Fonctions</a>
-      <a href="https://github.com/DevKinou/Heliance-Utilities-Releases/releases" data-t="navReleases">Versions</a>
-      <a href="https://github.com/DevKinou/Heliance-Utilities-Releases/issues" data-t="navHelp">Aide</a>
+      <a href="#souci" data-t="navHelp">Ce qu'elle règle</a>
+      <a href="#offres" data-t="navPlans">Gratuit et Premium</a>
+      <a href="#installer" data-t="navInstall">Installation</a>
+      <button class="langue" id="langue" type="button" lang="en" aria-label="Read this page in English">English</button>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <section class="hero">
-    <h1>Heliance Utilities</h1>
-    <p data-t="tagline">Nettoyer, optimiser, diagnostiquer et mettre à jour votre PC Windows. Gratuit, sans pub, et rien n'est modifié sans votre accord.</p>
-    <div class="boutons">
-      <a class="bouton principal" id="setup" href="https://github.com/DevKinou/Heliance-Utilities-Releases/releases/latest/download/HelianceUtilities-Setup.exe">
-        <span data-t="setup">TÉLÉCHARGER L'INSTALLATEUR</span><small data-t="setupHint">Recommandé · sans droits administrateur</small></a>
-      <a class="bouton" id="portable" href="https://github.com/DevKinou/Heliance-Utilities-Releases/releases/latest/download/HelianceUtilities.exe">
-        <span data-t="portable">VERSION PORTABLE</span><small data-t="portableHint">Un seul fichier, sans installation</small></a>
+<main>
+  <section class="accueil">
+    <div class="cote">
+      <div class="texte">
+        <h1 data-t="title">Votre PC a un souci ? Trouvez lequel.</h1>
+        <p data-t="tagline">Heliance Utilities fait le tour de votre PC Windows, explique ce qui ne va pas avec des mots simples et propose quoi faire.</p>
+        <div class="boutons">
+          <a class="bouton principal" href="https://github.com/DevKinou/Heliance-Utilities-Releases/releases/latest/download/HelianceUtilities-Setup.exe" data-t="setup">Télécharger l'installateur</a>
+          <a class="bouton" href="https://github.com/DevKinou/Heliance-Utilities-Releases/releases/latest/download/HelianceUtilities.exe" data-t="portable">Version portable</a>
+        </div>
+        <p class="version" id="version" data-t="versionLoading">Windows 10 et 11, 64 bits</p>
+      </div>
+      <img class="appli" src="accueil-fr.webp" data-img="accueil" width="1920" height="1200" data-alt="altHome" alt="Accueil de l'appli : une note de 72 sur 100, 9 Go de fichiers inutiles, 6 logiciels à mettre à jour et 1 problème au diagnostic.">
     </div>
-    <div class="version" id="version" data-t="versionLoading">Windows 10 et 11, 64 bits · mises à jour automatiques</div>
   </section>
 
-  <h2 id="fonctions" data-t="features">Tout l'entretien du PC au même endroit</h2>
-  <div class="grille">
-    <div class="carte"><b data-t="f1t">Nettoyage</b><span data-t="f1">Fichiers inutiles, carte de l'espace disque, doublons, téléchargements et navigateurs.</span></div>
-    <div class="carte"><b data-t="f2t">Optimisation</b><span data-t="f2">Réglages de Windows et du jeu, tous réversibles, mémoire libérée automatiquement et Game Booster.</span></div>
-    <div class="carte"><b data-t="f3t">Mises à jour</b><span data-t="f3">Logiciels et pilotes en un clic, et tout un PC neuf installé d'un coup.</span></div>
-    <div class="carte"><b data-t="f4t">Pourquoi ça rame ?</b><span data-t="f4">30 secondes d'observation, puis ce qui ralentit le PC expliqué en clair.</span></div>
-    <div class="carte"><b data-t="f5t">Plantages des jeux</b><span data-t="f5">La piste la plus probable pour chaque jeu qui plante : pilote, incrustation, mémoire…</span></div>
-    <div class="carte"><b data-t="f6t">Matériel</b><span data-t="f6">Fiche complète, tests de la souris, du clavier et de l'écran, stress test.</span></div>
-    <div class="carte"><b data-t="f7t">Sécurité</b><span data-t="f7">Programmes suspects au démarrage, analyse antivirus, blocage des pubs et du pistage.</span></div>
-    <div class="carte"><b data-t="f8t">Désinstallation complète</b><span data-t="f8">Le désinstalleur, puis tout ce qu'il a laissé : dossiers, registre, tâches, services.</span></div>
-    <div class="carte"><b data-t="f9t">Récupération</b><span data-t="f9">Fichiers supprimés, sauvegarde de vos dossiers, points de restauration.</span></div>
-  </div>
+  <section class="bande souci" id="souci">
+    <div class="large" id="soucis">
+      <h2 data-t="helpTitle">Quel est votre souci ?</h2>
+      <p class="intro" data-t="helpIntro">Choisissez-en un : voici ce que l'appli affiche dans ce cas.</p>
+      <div role="tablist" data-label="helpTitle" aria-label="Quel est votre souci ?" hidden></div>
 
-  <h2 data-t="installTitle">Installation</h2>
-  <div class="note" data-t="smartscreen">Au premier lancement, Windows peut afficher « Windows a protégé votre ordinateur » : l'appli n'est pas encore signée. Cliquez sur « Informations complémentaires », puis « Exécuter quand même ».</div>
-  <div class="note" data-t="admin">Lancée en administrateur, l'appli a accès à toutes ses fonctions ; sinon, elle tourne en mode limité et le signale.</div>
+      <article class="reponse" id="lent">
+        <div>
+          <h3 data-t="slowT" data-tab="slowTab" data-tab-fr="Mon PC est lent">Trente secondes pour trouver le coupable</h3>
+          <p data-t="slow">Lancez l'analyse pendant que ça rame. L'appli observe le processeur, la mémoire, les disques, le réseau et la chauffe, puis nomme le programme en cause et dit quoi faire.</p>
+          <p class="offre" data-t="premium">Premium, ouvert pendant les 3 jours d'essai</p>
+        </div>
+        <img src="lent-fr.webp" data-img="lent" width="1488" height="684" data-alt="slowA" alt="Résultat de l'analyse : Microsoft Defender occupe 44 % du processeur, et le processeur est bridé.">
+      </article>
 
-  <footer>
-    <span data-t="footer">Fait par Heliance. Une question, un bug ?</span>
+      <article class="reponse" id="place">
+        <div>
+          <h3 data-t="spaceT" data-tab="spaceTab" data-tab-fr="Je manque de place">Voyez ce qui remplit le disque</h3>
+          <p data-t="space">Chaque rectangle est un dossier : plus il est grand, plus il pèse. Un clic pour entrer dedans. À côté, le nettoyage des fichiers inutiles affiche la taille de chaque catégorie avant de supprimer quoi que ce soit.</p>
+          <p class="offre" data-t="free">Gratuit</p>
+        </div>
+        <img src="place-fr.webp" data-img="place" loading="lazy" width="1488" height="984" data-alt="spaceA" alt="Carte d'un disque : les jeux Steam, les enregistrements et une ancienne sauvegarde prennent le plus de place.">
+      </article>
+
+      <article class="reponse" id="plante">
+        <div>
+          <h3 data-t="crashT" data-tab="crashTab" data-tab-fr="Mon jeu plante">La piste la plus probable, jeu par jeu</h3>
+          <p data-t="crash">L'appli lit les plantages notés par Windows depuis 30 jours et en tire une piste : pilote graphique, incrustation, mémoire, fichiers du jeu. Avec, à chaque fois, quoi essayer en premier.</p>
+          <p class="offre" data-t="free">Gratuit</p>
+        </div>
+        <img src="plante-fr.webp" data-img="plante" loading="lazy" width="1488" height="678" data-alt="crashA" alt="Deux jeux concernés : quatre plantages dans le pilote graphique NVIDIA et un plantage dans l'incrustation de Discord.">
+      </article>
+
+      <article class="reponse" id="fps">
+        <div>
+          <h3 data-t="fpsT" data-tab="fpsTab" data-tab-fr="J'ai perdu des FPS">Depuis quand, et après quel changement</h3>
+          <p data-t="fps">Chaque partie est notée. Quand un jeu perd vraiment des FPS, l'appli vous prévient et montre ce qui a changé juste avant : pilote graphique, Windows ou réglage.</p>
+          <p class="offre" data-t="premium">Premium, ouvert pendant les 3 jours d'essai</p>
+        </div>
+        <img src="fps-fr.webp" data-img="fps" loading="lazy" width="1449" height="564" data-alt="fpsA" alt="Courbe de 40 parties : le jeu a perdu 18 % de FPS après une mise à jour du pilote graphique.">
+      </article>
+
+      <article class="reponse" id="reglage">
+        <div>
+          <h3 data-t="testT" data-tab="testTab" data-tab-fr="Ce réglage sert-il ?">Mesuré sur votre jeu et votre PC</h3>
+          <p data-t="test">Vous rejouez la même scène plusieurs fois, l'appli met et retire le réglage toute seule, puis compare. Si les mesures varient trop, elle répond « Pas concluant » au lieu de promettre un gain.</p>
+          <p class="offre" data-t="premium">Premium, ouvert pendant les 3 jours d'essai</p>
+        </div>
+        <img src="reglage-fr.webp" data-img="reglage" loading="lazy" width="1449" height="522" data-alt="testA" alt="Résultat d'un test : « Ça aide », de 212 à 226 FPS en moyenne.">
+      </article>
+
+      <p class="exemple" data-t="sample">Vraies pages de l'appli, remplies avec des données d'exemple.</p>
+    </div>
+  </section>
+
+  <section class="bande clair">
+    <div class="large">
+      <h2 data-t="rulesTitle">Vous gardez la main</h2>
+      <div class="regles">
+        <div><h3 data-t="r1t">On regarde d'abord</h3><p data-t="r1">Le nettoyage montre la liste et la taille de ce qu'il a trouvé. Rien n'est supprimé avant votre clic, et vos documents ne sont jamais touchés.</p></div>
+        <div><h3 data-t="r2t">On peut revenir en arrière</h3><p data-t="r2">L'appli garde la valeur d'origine de chaque réglage de Windows qu'elle change. Un bouton la remet.</p></div>
+        <div><h3 data-t="r3t">Pas de réglage miracle</h3><p data-t="r3">Aucune optimisation ne coupe l'antivirus ou les protections du processeur, et les astuces du registre sans effet prouvé n'y sont pas.</p></div>
+      </div>
+      <h2 class="suite" id="offres" data-t="plansTitle">Gratuit et Premium</h2>
+      <p class="intro" data-t="plansIntro">Au premier lancement, tout est ouvert pendant 3 jours. Ensuite, la partie gratuite reste à vous, sans limite de durée.</p>
+      <div class="offres">
+        <div class="gratuit">
+          <h3 data-t="freeT">Gratuit</h3>
+          <p class="quoi" data-t="freeFor">Pour tout le monde</p>
+          <ul>
+            <li data-t="g1">Fichiers inutiles, espace disque, téléchargements, navigateurs</li>
+            <li data-t="g2">Santé du PC, plantages, débit Internet</li>
+            <li data-t="g3">Désinstallation complète, démarrage de Windows, benchmark</li>
+            <li data-t="g4">Bibliothèque de jeux, clips, captures, compteur de FPS</li>
+            <li data-t="g5">Matériel : fiche du PC, disques, écran, manette, son</li>
+            <li data-t="g6">Antivirus, caméra et micro, points de restauration</li>
+          </ul>
+        </div>
+        <div class="premium">
+          <h3>Premium</h3>
+          <p class="quoi" data-t="premiumFor">Avec une clé d'accès</p>
+          <ul>
+            <li data-t="p1">« Pourquoi ça rame ? », réseau, stress test</li>
+            <li data-t="p2">Mon bilan : temps de jeu et évolution des FPS</li>
+            <li data-t="p3">Game Booster, profils et règles par jeu</li>
+            <li data-t="p4">Réglages de Windows et des jeux, mémoire, services</li>
+            <li data-t="p5">Mises à jour des logiciels et des pilotes, PC neuf</li>
+            <li data-t="p6">Doublons, sauvegarde automatique, fichiers supprimés</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note"><span data-t="key">Premium n'est pas encore en vente : les clés sont données par Heliance.</span> <a href="https://discord.gg/E8vZUxQshQ" data-t="discordAsk">Poser la question sur le Discord</a></p>
+      <p class="note" data-t="partner">La page Bons plans contient des liens partenaires : un achat par ces liens soutient l'association Heliance.</p>
+    </div>
+  </section>
+
+  <section class="bande installer" id="installer">
+    <div class="large">
+      <div>
+        <h2 data-t="installTitle">Installer l'appli</h2>
+        <div class="boutons">
+          <a class="bouton principal" href="https://github.com/DevKinou/Heliance-Utilities-Releases/releases/latest/download/HelianceUtilities-Setup.exe" data-t="setup">Télécharger l'installateur</a>
+        </div>
+      </div>
+      <ol class="etapes">
+        <li><h3 data-t="i1t">Lancez le fichier téléchargé</h3><p data-t="i1">L'installateur ne demande pas les droits administrateur. La version portable, elle, tient en un seul fichier et ne s'installe pas.</p></li>
+        <li><h3 data-t="i2t">Windows affiche un avertissement ?</h3><p data-t="i2">C'est possible au premier lancement, car l'appli n'est pas encore signée. Si vous l'avez bien téléchargée depuis cette page, cliquez sur « Informations complémentaires », puis « Exécuter quand même ».</p></li>
+        <li><h3 data-t="i3t">Ouvrez-la en administrateur pour tout avoir</h3><p data-t="i3">Sans ces droits, elle fonctionne en mode limité et vous le dit. Les mises à jour suivantes se font depuis l'appli.</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="large">
+    <span data-t="footer">Fait par l'association Heliance.</span>
     <a href="https://github.com/DevKinou/Heliance-Utilities-Releases/issues" data-t="report">Signaler un problème</a>
-  </footer>
-</div>
+    <a href="https://github.com/DevKinou/Heliance-Utilities-Releases/releases" data-t="releases">Toutes les versions</a>
+    <a href="https://discord.gg/E8vZUxQshQ">Discord</a>
+  </div>
+</footer>
+
 <script>
-  // Anglais si le navigateur n'est pas en français.
+{
   const en = {
-    navFeatures: "Features", navReleases: "Releases", navHelp: "Help",
-    tagline: "Clean, optimize, troubleshoot and update your Windows PC. Free, no ads, and nothing is changed without your consent.",
-    setup: "DOWNLOAD THE INSTALLER", setupHint: "Recommended · no admin rights needed",
-    portable: "PORTABLE VERSION", portableHint: "A single file, no installation",
-    versionLoading: "Windows 10 and 11, 64-bit · automatic updates",
-    features: "All your PC maintenance in one place",
-    f1t: "Cleanup", f1: "Junk files, a disk space map, duplicates, downloads and browsers.",
-    f2t: "Optimization", f2: "Windows and gaming settings, all reversible, automatic memory cleaning and Game Booster.",
-    f3t: "Updates", f3: "Software and drivers in one click, and a whole new PC set up in one go.",
-    f4t: "Why is it slow?", f4: "30 seconds of observation, then what's slowing the PC down, in plain words.",
-    f5t: "Game crashes", f5: "The most likely cause for each crashing game: driver, overlay, memory…",
-    f6t: "Hardware", f6: "Full specs, mouse, keyboard and display tests, stress test.",
-    f7t: "Security", f7: "Suspicious startup programs, antivirus scans, ad and tracker blocking.",
-    f8t: "Complete uninstall", f8: "The uninstaller, then everything it left behind: folders, registry, tasks, services.",
-    f9t: "Recovery", f9: "Deleted files, folder backups, restore points.",
-    installTitle: "Installation",
-    smartscreen: "On first launch, Windows may show \"Windows protected your PC\": the app isn't signed yet. Click \"More info\", then \"Run anyway\".",
-    admin: "Run as administrator, the app can use all its features; otherwise it runs in limited mode and says so.",
-    footer: "Made by Heliance. A question, a bug?", report: "Report a problem",
+    navHelp: "What it solves", navPlans: "Free and Premium", navInstall: "Install",
+    title: "Something wrong with your PC? Find out what.",
+    tagline: "Heliance Utilities checks your Windows PC, explains what's wrong in plain words and suggests what to do.",
+    setup: "Download the installer", portable: "Portable version", versionLoading: "Windows 10 and 11, 64-bit",
+    altHome: "The app's home page: a score of 72 out of 100, 9 GB of junk files, 6 programs to update and 1 problem found.",
+    helpTitle: "What's the problem?", helpIntro: "Pick one to see what the app shows you.",
+    free: "Free", premium: "Premium, open during the 3-day trial",
+    slowTab: "My PC is slow", slowT: "Thirty seconds to find the culprit",
+    slow: "Run the scan while things are slow. The app watches the processor, memory, disks, network and heat, then names the program responsible and tells you what to do.",
+    slowA: "Scan result: Microsoft Defender uses 44% of the processor, and the processor is throttled.",
+    spaceTab: "I'm out of space", spaceT: "See what fills your disk",
+    space: "Each rectangle is a folder: the bigger it is, the more it weighs. Click to go inside. Next to it, junk file cleanup shows the size of each category before deleting anything.",
+    spaceA: "Map of a disk: Steam games, recordings and an old backup take up the most space.",
+    crashTab: "My game crashes", crashT: "The most likely cause, game by game",
+    crash: "The app reads the crashes Windows recorded over the last 30 days and works out a lead: graphics driver, overlay, memory, game files. Each one comes with what to try first.",
+    crashA: "Two games affected: four crashes in the NVIDIA graphics driver and one crash in the Discord overlay.",
+    fpsTab: "I lost FPS", fpsT: "Since when, and after which change",
+    fps: "Every match is recorded. When a game really loses FPS, the app tells you and shows what changed just before: graphics driver, Windows or a setting.",
+    fpsA: "Chart of 40 matches: the game lost 18% of its FPS after a graphics driver update.",
+    testTab: "Does this setting help?", testT: "Measured in your game, on your PC",
+    test: "You replay the same scene several times while the app turns the setting on and off by itself, then compares. If the measurements vary too much, it says so instead of promising a gain.",
+    testA: "Test result: “It helps”, from 212 to 226 FPS on average.",
+    sample: "Real pages from the app, filled with sample data.",
+    rulesTitle: "You stay in control",
+    r1t: "Look first", r1: "Cleanup lists what it found, with sizes. Nothing is deleted before you click, and your documents are never touched.",
+    r2t: "You can go back", r2: "The app keeps the original value of every Windows setting it changes. One button restores it.",
+    r3t: "No miracle tweaks", r3: "No optimization turns off your antivirus or processor protections, and registry tricks with no proven effect are left out.",
+    plansTitle: "Free and Premium", plansIntro: "Everything is open for 3 days after the first launch. After that, the free part stays yours, with no time limit.",
+    freeT: "Free", freeFor: "For everyone", premiumFor: "With an access key",
+    g1: "Junk files, disk space, downloads, browsers", g2: "PC health, crashes, Internet speed",
+    g3: "Complete uninstall, Windows startup, benchmark", g4: "Game library, clips, screenshots, FPS counter",
+    g5: "Hardware: PC specs, disks, display, controller, sound", g6: "Antivirus, camera and microphone, restore points",
+    p1: "“Why is it slow?”, network, stress test", p2: "My recap: play time and FPS over time",
+    p3: "Game Booster, profiles and per-game rules", p4: "Windows and gaming settings, memory, services",
+    p5: "Software and driver updates, new PC setup", p6: "Duplicates, automatic backup, deleted files",
+    key: "Premium isn't on sale yet: keys are given out by Heliance.", discordAsk: "Ask on Discord",
+    partner: "The Deals page contains partner links: buying through them supports the Heliance association.",
+    installTitle: "Install the app",
+    i1t: "Run the downloaded file", i1: "The installer doesn't ask for administrator rights. The portable version is a single file that needs no installation.",
+    i2t: "Does Windows show a warning?", i2: "It may on first launch, because the app isn't signed yet. If you downloaded it from this page, click “More info”, then “Run anyway”.",
+    i3t: "Open it as administrator to use everything", i3: "Without those rights it runs in limited mode and tells you so. Later updates are done from the app.",
+    footer: "Made by the Heliance association.", report: "Report a problem", releases: "All versions",
   };
-  const english = !(navigator.language || "fr").toLowerCase().startsWith("fr");
-  if (english) {
-    document.documentElement.lang = "en";
-    document.querySelectorAll("[data-t]").forEach(e => { if (en[e.dataset.t]) e.textContent = en[e.dataset.t]; });
+
+  const all = (s, f) => document.querySelectorAll(s).forEach(f);
+  // Le français est celui de la page : on le garde pour pouvoir y revenir.
+  const fr = {};
+  all("[data-t]", e => fr[e.dataset.t] = e.textContent);
+  all("[data-alt]", e => fr[e.dataset.alt] = e.alt);
+  all("[data-tab]", e => fr[e.dataset.tab] = e.dataset.tabFr);
+
+  let language = "fr", release = null;
+  const versionLine = document.getElementById("version"), languageButton = document.getElementById("langue");
+
+  // --- les soucis, un à la fois ; sans script, ils se suivent tous dans la page ---
+  const box = document.getElementById("soucis"), list = box.querySelector("[role=tablist]"), answers = [...box.querySelectorAll(".reponse")];
+  box.classList.add("onglets");
+  list.hidden = false;
+  const tabs = answers.map(a => {
+    const b = document.createElement("button");
+    b.type = "button"; b.id = "choix-" + a.id;
+    b.setAttribute("role", "tab"); b.setAttribute("aria-controls", a.id);
+    a.setAttribute("role", "tabpanel"); a.setAttribute("aria-labelledby", b.id);
+    b.dataset.t = a.querySelector("[data-tab]").dataset.tab;
+    list.append(b);
+    return b;
+  });
+  function choose(i, focus) {
+    tabs.forEach((b, n) => { b.setAttribute("aria-selected", n === i); b.tabIndex = n === i ? 0 : -1; answers[n].hidden = n !== i; });
+    if (focus) tabs[i].focus();
   }
-  // Dernière version publiée, pour l'afficher sous les boutons.
+  tabs.forEach((b, i) => {
+    b.onclick = () => choose(i);
+    b.onkeydown = e => {
+      const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      choose((to + tabs.length) % tabs.length, true);
+    };
+  });
+  choose(0);
+
+  // --- langue : celle choisie ici, sinon celle du navigateur ---
+  function showVersion() {
+    if (!release) return;
+    const date = new Date(release.published_at).toLocaleDateString(language === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" });
+    const v = release.tag_name.replace(/^v/, "");
+    versionLine.textContent = language === "en" ? `Version ${v}, ${date}. Windows 10 and 11, 64-bit.` : `Version ${v} du ${date}. Windows 10 et 11, 64 bits.`;
+  }
+  function setLanguage(l) {
+    language = l;
+    const words = l === "en" ? en : fr;
+    document.documentElement.lang = l;
+    all("[data-t]", e => { if (words[e.dataset.t]) e.textContent = words[e.dataset.t]; });
+    all("[data-alt]", e => e.alt = words[e.dataset.alt]);
+    all("[data-img]", e => { const src = `${e.dataset.img}-${l}.webp`; if (e.getAttribute("src") !== src) e.src = src; });
+    list.setAttribute("aria-label", words[list.dataset.label]);
+    languageButton.textContent = l === "en" ? "Français" : "English";
+    languageButton.lang = l === "en" ? "fr" : "en";
+    languageButton.setAttribute("aria-label", l === "en" ? "Lire cette page en français" : "Read this page in English");
+    showVersion();
+  }
+  let saved = null;
+  try { saved = localStorage.getItem("langue"); } catch { }
+  const asked = new URLSearchParams(location.search).get("lang") || saved;
+  setLanguage(asked === "fr" || asked === "en" ? asked : (navigator.language || "fr").toLowerCase().startsWith("fr") ? "fr" : "en");
+  languageButton.onclick = () => {
+    setLanguage(language === "en" ? "fr" : "en");
+    try { localStorage.setItem("langue", language); } catch { }
+  };
+
+  // Dernière version publiée, sous les boutons.
   fetch("https://api.github.com/repos/DevKinou/Heliance-Utilities-Releases/releases/latest")
     .then(r => r.ok ? r.json() : null)
-    .then(r => {
-      if (!r) return;
-      const v = r.tag_name.replace(/^v/, "");
-      const date = new Date(r.published_at).toLocaleDateString(english ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" });
-      document.getElementById("version").textContent = english
-        ? `Version ${v} · ${date} · Windows 10 and 11, 64-bit`
-        : `Version ${v} du ${date} · Windows 10 et 11, 64 bits`;
-    })
-    .catch(() => {});
+    .then(r => { release = r; showVersion(); })
+    .catch(() => { });
+}
 </script>
 </body>
 </html>
